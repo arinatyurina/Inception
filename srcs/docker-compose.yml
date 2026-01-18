@@ -1,0 +1,12 @@
+version: "3.9"
+services:
+  nginx:
+    build: .
+    init: true
+    ports:
+      - "8443:8443"
+      - "8080:8080"
+    volumes: []
+    tmpfs:
+      - /dev/shm
+      - /var/cache/nginx:rw,size=256m,mode=1777
